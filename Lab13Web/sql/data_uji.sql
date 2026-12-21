@@ -1,0 +1,33 @@
+-- Data uji Praktikum 13 (29 baris). Jalankan SEKALI di database lab10web.
+-- Ada baris khusus (XSS, karakter spesial) untuk pengujian keamanan tampilan.
+USE lab10web;
+INSERT INTO artikel (judul, isi) VALUES
+('Artikel uji nomor 1', 'Isi singkat artikel uji nomor 1 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 2', 'Isi singkat artikel uji nomor 2 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 3', 'Isi singkat artikel uji nomor 3 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 4', 'Isi singkat artikel uji nomor 4 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 5', 'Isi singkat artikel uji nomor 5 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 6', 'Isi singkat artikel uji nomor 6 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 7', 'Isi singkat artikel uji nomor 7 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 8', 'Isi singkat artikel uji nomor 8 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 9', 'Isi singkat artikel uji nomor 9 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 10', 'Isi singkat artikel uji nomor 10 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 11', 'Isi singkat artikel uji nomor 11 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 12', 'Isi singkat artikel uji nomor 12 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 13', 'Isi singkat artikel uji nomor 13 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 14', 'Isi singkat artikel uji nomor 14 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 15', 'Isi singkat artikel uji nomor 15 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 16', 'Isi singkat artikel uji nomor 16 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 17', 'Isi singkat artikel uji nomor 17 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 18', 'Isi singkat artikel uji nomor 18 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 19', 'Isi singkat artikel uji nomor 19 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 20', 'Isi singkat artikel uji nomor 20 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 21', 'Isi singkat artikel uji nomor 21 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 22', 'Isi singkat artikel uji nomor 22 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 23', 'Isi singkat artikel uji nomor 23 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 24', 'Isi singkat artikel uji nomor 24 untuk pengujian pagination dan pencarian.'),
+('Artikel uji nomor 25', 'Isi singkat artikel uji nomor 25 untuk pengujian pagination dan pencarian.'),
+('<script>alert(''XSS'')</script>', 'Uji XSS: judul berisi tag script, harus tampil sebagai teks.'),
+('<b>Judul tebal</b> & <i>miring</i>', 'Uji HTML: tag harus tampil apa adanya, tidak ter-render.'),
+('Diskon 50% di O''Reilly', 'Uji karakter khusus: persen dan tanda petik.'),
+('Kode_unik_100%', 'Uji wildcard LIKE: garis bawah dan persen harus dicari sebagai teks biasa.');
